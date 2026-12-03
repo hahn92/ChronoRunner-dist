@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Chrono Runner</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.3f58d764c3.css">
-  <script src="https://cdn.jsdelivr.net/npm/babylonjs@9.15.0/babylon.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/babylonjs-loaders@9.15.0/babylonjs.loaders.min.js"></script>
+  <link rel="stylesheet" href="css/style.8c6aebc6fb.css">
+  <!-- Babylon desde la propia web, no desde un CDN: el de jsdelivr a ratos
+       tardaba más de 20 s, y así nadie puede cambiar el fichero por debajo -->
+  <script src="lib/babylon-9.15.0.min.js"></script>
+  <script src="lib/babylonjs.loaders-9.15.0.min.js"></script>
 </head>
 <body>
   <canvas id="game-canvas"></canvas>
@@ -23,6 +25,8 @@
       <div class="hud-box" id="hud-coins">🪙 0</div>
     </div>
     <div id="hud-powerups"></div>
+    <!-- Contra un fantasma o un reto: quién va delante (fantasma.js) -->
+    <div id="hud-rival" class="hidden"></div>
     <!-- Racha: jugadas seguidas y su multiplicador (racha.js) -->
     <div id="hud-racha" class="hidden">
       <div class="racha-linea"><span id="racha-cuenta">Racha 2</span><span id="racha-mult">×1</span></div>
@@ -50,6 +54,7 @@
     </div>
     <div class="menu-buttons">
       <button id="btn-play" class="btn-primary">▶ Jugar</button>
+      <button id="btn-fantasma" class="hidden">👻 Contra tu fantasma</button>
       <button id="btn-dificultad">🙂 Dificultad: Normal</button>
       <p id="dificultad-desc" class="dif-desc">La carrera de siempre.</p>
       <button id="btn-shop">🛒 Tienda</button>
@@ -116,6 +121,7 @@
       <p>Rampas y cuestas: pisar una rampa amarilla te lanza por encima del obstáculo que tiene detrás, con monedas en el aire; están fuera del camino fácil, hay que ir a buscarlas. Y las cuestas se notan: arriba se corre algo más despacio y abajo, más rápido.</p>
       <p>Estelas: en la tienda, bajo las mejoras, puedes comprar la luz que dejas al correr. No cambian el juego, solo cómo se ve.</p>
       <p>Misiones del día: cada día hay tres retos nuevos (uno fácil, uno medio y uno difícil), cada uno con su premio. Cumplir los tres da un premio extra, mayor cuantos más días seguidos lleves. Están en «🏆 Logros».</p>
+      <p>Fantasma y retos: al batir tu récord se guarda tu carrera, y en el menú puedes correr «👻 Contra tu fantasma» por la misma pista. Al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma.</p>
       <p>Logros: cruzar una era sin chocar, no dejarte ni una moneda, llegar a cada era… Cada uno paga monedas, y en «🏆 Logros» ves cuánto te falta.</p>
     </div>
     <button class="btn-back" data-back>← Volver</button>
@@ -144,16 +150,33 @@
       <p id="go-coins"></p>
       <p id="go-racha" class="hidden"></p>
       <p id="go-misiones"></p>
+      <p id="go-rival" class="hidden"></p>
       <p id="go-record" class="hidden">🏆 ¡Nuevo récord!</p>
       <p id="go-unlock" class="hidden"></p>
       <p id="go-logros" class="hidden"></p>
     </div>
     <div class="menu-buttons">
       <button id="btn-retry" class="btn-primary">↻ Reintentar</button>
+      <button id="btn-compartir" class="hidden">🔗 Compartir reto</button>
       <button id="btn-menu">🏠 Menú</button>
+    </div>
+    <p id="compartido" class="hidden"></p>
+  </div>
+
+  <!-- Reto recibido por enlace (grabacion.js): misma pista, contra su fantasma -->
+  <div id="screen-reto" class="screen hidden">
+    <h2>🏁 ¡Te han retado!</h2>
+    <div class="go-stats">
+      <p id="reto-meta" class="reto-meta">1.234 m</p>
+      <p id="reto-detalle"></p>
+      <p class="reto-ayuda">Correrás la misma pista que quien te reta, con su fantasma a tu lado. Supera su distancia.</p>
+    </div>
+    <div class="menu-buttons">
+      <button id="btn-reto-aceptar" class="btn-primary">▶ Aceptar el reto</button>
+      <button id="btn-reto-no">Ahora no</button>
     </div>
   </div>
 
-  <script src="bundle.6edc7304a8.js"></script>
+  <script src="bundle.be6aa18c30.js"></script>
 </body>
 </html>

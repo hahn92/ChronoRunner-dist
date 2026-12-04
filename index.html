@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Chrono Runner</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.8c6aebc6fb.css">
+  <link rel="stylesheet" href="css/style.c2f2b580b6.css">
   <!-- Babylon desde la propia web, no desde un CDN: el de jsdelivr a ratos
        tardaba más de 20 s, y así nadie puede cambiar el fichero por debajo -->
   <script src="lib/babylon-9.15.0.min.js"></script>
@@ -121,7 +121,7 @@
       <p>Rampas y cuestas: pisar una rampa amarilla te lanza por encima del obstáculo que tiene detrás, con monedas en el aire; están fuera del camino fácil, hay que ir a buscarlas. Y las cuestas se notan: arriba se corre algo más despacio y abajo, más rápido.</p>
       <p>Estelas: en la tienda, bajo las mejoras, puedes comprar la luz que dejas al correr. No cambian el juego, solo cómo se ve.</p>
       <p>Misiones del día: cada día hay tres retos nuevos (uno fácil, uno medio y uno difícil), cada uno con su premio. Cumplir los tres da un premio extra, mayor cuantos más días seguidos lleves. Están en «🏆 Logros».</p>
-      <p>Fantasma y retos: al batir tu récord se guarda tu carrera, y en el menú puedes correr «👻 Contra tu fantasma» por la misma pista. Al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma.</p>
+      <p>Fantasma y retos: al batir tu récord se guarda tu carrera, y en el menú puedes correr «👻 Contra tu fantasma» por la misma pista. Al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma. Cada enlace lleva la tabla de esa pista: al terminar te apuntas con tu nombre, y si lo reenvías, tus amigos correrán contra el fantasma del primero.</p>
       <p>Logros: cruzar una era sin chocar, no dejarte ni una moneda, llegar a cada era… Cada uno paga monedas, y en «🏆 Logros» ves cuánto te falta.</p>
     </div>
     <button class="btn-back" data-back>← Volver</button>
@@ -151,12 +151,19 @@
       <p id="go-racha" class="hidden"></p>
       <p id="go-misiones"></p>
       <p id="go-rival" class="hidden"></p>
+      <div id="go-tabla" class="tabla-reto hidden">
+        <p class="tabla-titulo">🏆 Tabla de esta pista</p>
+        <ol id="go-tabla-lista"></ol>
+      </div>
       <p id="go-record" class="hidden">🏆 ¡Nuevo récord!</p>
       <p id="go-unlock" class="hidden"></p>
       <p id="go-logros" class="hidden"></p>
     </div>
     <div class="menu-buttons">
       <button id="btn-retry" class="btn-primary">↻ Reintentar</button>
+      <label id="go-nombre-caja" class="nombre-caja hidden">Tu nombre en la tabla
+        <input id="go-nombre" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Tu nombre">
+      </label>
       <button id="btn-compartir" class="hidden">🔗 Compartir reto</button>
       <button id="btn-menu">🏠 Menú</button>
     </div>
@@ -165,18 +172,26 @@
 
   <!-- Reto recibido por enlace (grabacion.js): misma pista, contra su fantasma -->
   <div id="screen-reto" class="screen hidden">
-    <h2>🏁 ¡Te han retado!</h2>
+    <h2 id="reto-titulo">🏁 ¡Te han retado!</h2>
     <div class="go-stats">
       <p id="reto-meta" class="reto-meta">1.234 m</p>
       <p id="reto-detalle"></p>
-      <p class="reto-ayuda">Correrás la misma pista que quien te reta, con su fantasma a tu lado. Supera su distancia.</p>
+      <div id="reto-tabla" class="tabla-reto hidden">
+        <p class="tabla-titulo">🏆 Tabla de esta pista</p>
+        <ol id="reto-tabla-lista"></ol>
+      </div>
+      <p class="reto-ayuda">Correrás la misma pista, con el fantasma del primero de la tabla a tu lado. Supera su distancia.</p>
     </div>
+    <label class="nombre-caja">Tu nombre en la tabla
+      <input id="reto-nombre" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Tu nombre">
+    </label>
+    <p id="reto-aviso" class="aviso-nombre hidden">Escribe un nombre para apuntarte en la tabla.</p>
     <div class="menu-buttons">
       <button id="btn-reto-aceptar" class="btn-primary">▶ Aceptar el reto</button>
       <button id="btn-reto-no">Ahora no</button>
     </div>
   </div>
 
-  <script src="bundle.369bfe983e.js"></script>
+  <script src="bundle.09325d4586.js"></script>
 </body>
 </html>

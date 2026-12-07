@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Chrono Runner</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.7fdddcc8c0.css">
+  <link rel="stylesheet" href="css/style.e0d90f44d5.css">
   <!-- Babylon desde la propia web, no desde un CDN: el de jsdelivr a ratos
        tardaba más de 20 s, y así nadie puede cambiar el fichero por debajo -->
   <script src="lib/babylon-9.15.0.min.js"></script>
@@ -121,8 +121,8 @@
       <p>Rampas y cuestas: pisar una rampa amarilla te lanza por encima del obstáculo que tiene detrás, con monedas en el aire; están fuera del camino fácil, hay que ir a buscarlas. Y las cuestas se notan: arriba se corre algo más despacio y abajo, más rápido.</p>
       <p>Estelas: en la tienda, bajo las mejoras, puedes comprar la luz que dejas al correr. No cambian el juego, solo cómo se ve.</p>
       <p>Misiones del día: cada día hay tres retos nuevos (uno fácil, uno medio y uno difícil), cada uno con su premio. Cumplir los tres da un premio extra, mayor cuantos más días seguidos lleves. Están en «🏆 Logros».</p>
-      <p>Fantasma y retos: al batir tu récord se guarda tu carrera, y en el menú puedes correr «👻 Contra tu fantasma» por la misma pista. Al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma. Cada enlace lleva la tabla de esa pista: al terminar te apuntas con tu nombre, y si lo reenvías, tus amigos correrán contra el fantasma del primero.</p>
-      <p>Personajes: cada uno tiene su poder, y lo ves en su tarjeta. El Aventurero hace durar más los power-ups; la Exploradora atrae monedas desde más lejos; el Obrero empieza con un escudo de más; la Corredora cambia de carril más rápido; el Agente cobra un 15 % más; el Soldado lleva más munición; el Caballero aguanta un choque en cada era; el Goblin saca el triple de la comida; el Ninja cobra triple cada «¡Por poco!»; el Esqueleto revive una vez; el Zombi mantiene la racha el doble; el Capitán empieza con monedas dobles; y el Fantasma atraviesa a los corredores y flota al caer.</p>
+      <p>Fantasma y retos: al batir tu récord se guarda tu carrera, y en el menú puedes correr «👻 Contra tu fantasma» por la misma pista. Al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma. Cada enlace lleva la tabla de esa pista: al terminar te apuntas con tu nombre, y si lo reenvías, tus amigos correrán contra el fantasma del primero. Un reto se corre siempre con el personaje y el nivel de poder del primero, así que todos juegan igual.</p>
+      <p>Personajes: cada uno tiene su poder, y lo ves en su tarjeta. El Aventurero hace durar más los power-ups; la Exploradora atrae monedas desde más lejos; el Obrero empieza con un escudo de más; la Corredora cambia de carril más rápido; el Agente cobra un 15 % más; el Soldado lleva más munición; el Caballero aguanta un choque en cada era; el Goblin saca el triple de la comida; el Ninja cobra triple cada «¡Por poco!»; el Esqueleto revive una vez; el Zombi mantiene la racha el doble; el Capitán empieza con monedas dobles; y el Fantasma atraviesa a los corredores y flota al caer. Con monedas puedes subir cada poder hasta el nivel 3, y cada personaje tiene su logro.</p>
       <p>Logros: cruzar una era sin chocar, no dejarte ni una moneda, llegar a cada era… Cada uno paga monedas, y en «🏆 Logros» ves cuánto te falta.</p>
     </div>
     <button class="btn-back" data-back>← Volver</button>
@@ -177,11 +177,12 @@
     <div class="go-stats">
       <p id="reto-meta" class="reto-meta">1.234 m</p>
       <p id="reto-detalle"></p>
+      <p id="reto-poder" class="reto-poder"></p>
       <div id="reto-tabla" class="tabla-reto hidden">
         <p class="tabla-titulo">🏆 Tabla de esta pista</p>
         <ol id="reto-tabla-lista"></ol>
       </div>
-      <p class="reto-ayuda">Correrás la misma pista, con el fantasma del primero de la tabla a tu lado. Supera su distancia.</p>
+      <p class="reto-ayuda">Correrás la misma pista con su mismo personaje y su mismo poder, con el fantasma del primero de la tabla a tu lado. Supera su distancia.</p>
     </div>
     <label class="nombre-caja">Tu nombre en la tabla
       <input id="reto-nombre" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Tu nombre">
@@ -193,6 +194,6 @@
     </div>
   </div>
 
-  <script src="bundle.42422df6b4.js"></script>
+  <script src="bundle.9153e7ad48.js"></script>
 </body>
 </html>

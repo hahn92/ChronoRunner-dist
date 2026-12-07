@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Chrono Runner</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.eace642a9a.css">
+  <link rel="stylesheet" href="css/style.0a76acdef3.css">
   <!-- Babylon desde la propia web, no desde un CDN: el de jsdelivr a ratos
        tardaba más de 20 s, y así nadie puede cambiar el fichero por debajo -->
   <script src="lib/babylon-9.15.0.min.js"></script>
@@ -54,6 +54,7 @@
     </div>
     <div class="menu-buttons">
       <button id="btn-play" class="btn-primary">▶ Jugar</button>
+      <button id="btn-historia">📖 Historia</button>
       <button id="btn-fantasma" class="hidden">⏳ Contra el Cronoeco</button>
       <button id="btn-dificultad">🙂 Dificultad: Normal</button>
       <p id="dificultad-desc" class="dif-desc">La carrera de siempre.</p>
@@ -101,6 +102,18 @@
     <button class="btn-back" data-back>← Volver</button>
   </div>
 
+  <!-- Modo Historia (guion.js): un capítulo por era contra el Cronoeco -->
+  <div id="screen-historia" class="screen hidden">
+    <h2>📖 Historia</h2>
+    <p id="historia-resumen" class="menu-stats"></p>
+    <div id="capitulos"></div>
+    <div class="menu-row">
+      <button id="btn-historia-intro">🎬 Ver la intro</button>
+      <button id="btn-historia-final" class="hidden">🎬 Ver el final</button>
+    </div>
+    <button class="btn-back" data-back>← Volver</button>
+  </div>
+
   <!-- Cómo jugar -->
   <div id="screen-help" class="screen hidden">
     <h2>Cómo jugar</h2>
@@ -122,6 +135,7 @@
       <p>Rampas y cuestas: pisar una rampa amarilla te lanza por encima del obstáculo que tiene detrás, con monedas en el aire; están fuera del camino fácil, hay que ir a buscarlas. Y las cuestas se notan: arriba se corre algo más despacio y abajo, más rápido.</p>
       <p>Estelas: en la tienda, bajo las mejoras, puedes comprar la luz que dejas al correr. No cambian el juego, solo cómo se ve.</p>
       <p>Misiones del día: cada día hay tres retos nuevos (uno fácil, uno medio y uno difícil), cada uno con su premio. Cumplir los tres da un premio extra, mayor cuantos más días seguidos lleves. Están en «🏆 Logros».</p>
+      <p>Historia: en «📖 Historia» hay un capítulo por era. En cada uno hay que cruzar el portal de esa era antes que el Cronoeco, que corre como tu récord de la dificultad elegida (si aún no tienes récord, basta con llegar). Cada capítulo superado paga monedas la primera vez, y el quinto trae el final.</p>
       <p>El Cronoeco: corres tan rápido que te adelantaste a tu propio eco, y ahora te persigue. Cada vez que bates tu récord, aprende tu carrera y corre exactamente como tú: en el menú puedes correr «⏳ Contra el Cronoeco» por la misma pista. Hay uno por dificultad.</p>
       <p>Retos: al terminar una carrera, «🔗 Compartir reto» crea un enlace: quien lo abra correrá exactamente tu pista contra tu fantasma. Cada enlace lleva la tabla de esa pista: al terminar te apuntas con tu nombre, y si lo reenvías, tus amigos correrán contra el fantasma del primero. Un reto se corre siempre con el personaje y el nivel de poder del primero, así que todos juegan igual.</p>
       <p>Personajes: cada uno tiene su poder, y lo ves en su tarjeta. El Aventurero hace durar más los power-ups; la Exploradora atrae monedas desde más lejos; el Obrero empieza con un escudo de más; la Corredora cambia de carril más rápido; el Agente cobra un 15 % más; el Soldado lleva más munición; el Caballero aguanta un choque en cada era; el Goblin saca el triple de la comida; el Ninja cobra triple cada «¡Por poco!»; el Esqueleto revive una vez; el Zombi mantiene la racha el doble; el Capitán empieza con monedas dobles; y el Fantasma atraviesa a los corredores y flota al caer. Con monedas puedes subir cada poder hasta el nivel 3, y cada personaje tiene su logro.</p>
@@ -154,6 +168,7 @@
       <p id="go-racha" class="hidden"></p>
       <p id="go-misiones"></p>
       <p id="go-rival" class="hidden"></p>
+      <p id="go-capitulo" class="hidden"></p>
       <div id="go-tabla" class="tabla-reto hidden">
         <p class="tabla-titulo">🏆 Tabla de esta pista</p>
         <ol id="go-tabla-lista"></ol>
@@ -163,6 +178,7 @@
       <p id="go-logros" class="hidden"></p>
     </div>
     <div class="menu-buttons">
+      <button id="btn-siguiente" class="btn-primary hidden">📖 Siguiente capítulo</button>
       <button id="btn-retry" class="btn-primary">↻ Reintentar</button>
       <label id="go-nombre-caja" class="nombre-caja hidden">Tu nombre en la tabla
         <input id="go-nombre" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="Tu nombre">
@@ -207,6 +223,6 @@
     <button id="cine-saltar">Saltar ⏭</button>
   </div>
 
-  <script src="bundle.000e8263d7.js"></script>
+  <script src="bundle.b112148214.js"></script>
 </body>
 </html>

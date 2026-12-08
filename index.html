@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <title>Chrono Runner</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.71cc9b7b4b.css">
+  <link rel="stylesheet" href="css/style.a96e1a9135.css">
   <!-- Babylon desde la propia web, no desde un CDN: el de jsdelivr a ratos
        tardaba más de 20 s, y así nadie puede cambiar el fichero por debajo -->
   <script src="lib/babylon-9.15.0.min.js"></script>
@@ -33,6 +33,8 @@
       <div class="racha-barra"><i id="racha-resto"></i></div>
       <div id="racha-ultima"></div>
     </div>
+    <!-- Combo: monstruos tumbados seguidos (derribo.js) -->
+    <div id="hud-combo" class="hidden"><span id="combo-cuenta">💥 Combo ×2</span><span id="combo-extra">+2 🪙</span></div>
     <div id="era-banner" class="hidden"></div>
     <button id="btn-shoot" class="hidden">🔫</button>
   </div>
@@ -130,7 +132,8 @@
       <p>Power-ups nuevos: el muelle da doble salto durante unos segundos (salta otra vez en el aire) y el cofre hace que cada moneda valga el doble.</p>
       <p>Los power-ups se acumulan: cada escudo que recojas es una carga más, y el imán y el turbo suman tiempo al que ya te quede. El bláster no caduca — dura los disparos que tenga, y cada cápsula suma munición.</p>
       <p>Dificultad: en Difícil hay gente corriendo hacia ti por la pista (cámbiate de carril o derríbala con el bláster); en Extremo, además, alguno cambia de carril al acercarse y hay huecos en el suelo que hay que saltar. Las dos pagan más monedas y guardan su propio récord.</p>
-      <p>Racha: saltar un obstáculo, pasar por debajo de una barrera, esquivar a un corredor, saltar un hueco, derribar algo o apartarte en el último momento («¡Por poco!», que paga doble) suma a la racha y da monedas. Cada 5 jugadas seguidas sube el multiplicador, hasta ×5. Se pierde con un golpe o si pasan unos segundos sin jugada; las monedas la mantienen viva.</p>
+      <p>Monstruos: en cada era hay alguno plantado en la pista, con un aro dorado a los pies (goblins, esqueletos, zombis, ninjas y fantasmas). Salta contra él para darle una patada o deslízate para hacerle una barrida; si llegas corriendo, chocas. Tumbar varios seguidos hace combo, y cada uno paga más. La gente que corre hacia ti en Difícil y Extremo no se tumba: esa se esquiva.</p>
+      <p>Racha: saltar un obstáculo, pasar por debajo de una barrera, esquivar a un corredor, saltar un hueco, derribar algo, tumbar a un monstruo o apartarte en el último momento («¡Por poco!», que paga doble) suma a la racha y da monedas. Cada 5 jugadas seguidas sube el multiplicador, hasta ×5. Se pierde con un golpe o si pasan unos segundos sin jugada; las monedas la mantienen viva.</p>
       <p>Ataques de final de era: antes de cada portal la era te lanza lo suyo (piedras de asedio, cañonazos, bombas, meteoritos). Un anillo rojo en el suelo marca dónde va a caer cada uno; apártate o sáltalo cuando caiga.</p>
       <p>Rampas y cuestas: pisar una rampa amarilla te lanza por encima del obstáculo que tiene detrás, con monedas en el aire; están fuera del camino fácil, hay que ir a buscarlas. Y las cuestas se notan: arriba se corre algo más despacio y abajo, más rápido.</p>
       <p>Estelas: en la tienda, bajo las mejoras, puedes comprar la luz que dejas al correr. No cambian el juego, solo cómo se ve.</p>
@@ -227,6 +230,6 @@
     <button id="cine-saltar">Saltar ⏭</button>
   </div>
 
-  <script src="bundle.835b129fb9.js"></script>
+  <script src="bundle.913fb71940.js"></script>
 </body>
 </html>
